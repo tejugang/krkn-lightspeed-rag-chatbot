@@ -1,0 +1,22 @@
+name: Copy issues to central Discussions
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  copy-issue:
+    uses: tejugang/test-actions/.github/workflows/copy-issue-to-central-discussion.yml@main
+    with:
+      central_owner: tejugang
+      central_repo: test-actions
+      central_category: Ideas
+      source_label: discussion/central-test
+      copied_label: discussion-copied
+    secrets:
+      ISSUE_PR_CLASSIC: ${{ secrets.ISSUE_PR_CLASSIC }}
